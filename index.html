@@ -23,9 +23,22 @@
       line-height: 1.6;
     }
     header {
+      position: relative;
       padding: 64px 20px 40px;
       text-align: center;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .lang-switch {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #061022;
+      background: linear-gradient(120deg, #ffd36e, #fff2b8);
     }
     h1 {
       margin: 0;
@@ -132,87 +145,179 @@
 
     @media (max-width: 720px) {
       .contact-grid { grid-template-columns: 1fr; }
+      .lang-switch { position: static; margin-bottom: 16px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>未来科技体验馆 2077</h1>
-    <p class="subtitle">探索 AI、量子计算、脑机接口与太空能源技术。这个测试网页展示了未来科技主题的图文内容、交互体验和联系方式。</p>
+    <button class="lang-switch" id="langBtn">EN</button>
+    <h1 data-i18n="title">未来科技体验馆 2077</h1>
+    <p class="subtitle" data-i18n="subtitle">探索 AI、量子计算、脑机接口与太空能源技术。这个测试网页展示了未来科技主题的图文内容、交互体验和联系方式。</p>
   </header>
 
   <main>
     <section class="grid" aria-label="科技展示">
       <article class="card">
-        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1100&q=80" alt="AI城市控制中心" />
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1100&q=80" alt="AI城市控制中心" id="imgAlt1" />
         <div class="card-content">
-          <h2>智能城市大脑</h2>
-          <p class="muted">通过多模态 AI 实时调度交通、能源与安全，让城市更加高效和环保。</p>
+          <h2 data-i18n="card1Title">智能城市大脑</h2>
+          <p class="muted" data-i18n="card1Desc">通过多模态 AI 实时调度交通、能源与安全，让城市更加高效和环保。</p>
         </div>
       </article>
 
       <article class="card">
-        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=80" alt="量子芯片" />
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=80" alt="量子芯片" id="imgAlt2" />
         <div class="card-content">
-          <h2>量子芯片引擎</h2>
-          <p class="muted">亚秒级模拟复杂系统，推动新药研发、材料科学与金融预测进入新纪元。</p>
+          <h2 data-i18n="card2Title">量子芯片引擎</h2>
+          <p class="muted" data-i18n="card2Desc">亚秒级模拟复杂系统，推动新药研发、材料科学与金融预测进入新纪元。</p>
         </div>
       </article>
 
       <article class="card">
-        <img src="https://images.unsplash.com/photo-1617791160536-598cf32026fb?auto=format&fit=crop&w=1100&q=80" alt="脑机接口设备" />
+        <img src="https://images.unsplash.com/photo-1617791160536-598cf32026fb?auto=format&fit=crop&w=1100&q=80" alt="脑机接口设备" id="imgAlt3" />
         <div class="card-content">
-          <h2>脑机接口终端</h2>
-          <p class="muted">通过神经信号控制设备，实现沉浸式教育、医疗康复和下一代人机协作。</p>
+          <h2 data-i18n="card3Title">脑机接口终端</h2>
+          <p class="muted" data-i18n="card3Desc">通过神经信号控制设备，实现沉浸式教育、医疗康复和下一代人机协作。</p>
         </div>
       </article>
     </section>
 
     <section class="interactive" aria-label="交互区">
-      <h2>交互体验：生成你的未来身份</h2>
-      <p class="muted">点击按钮随机生成一位未来科技探索者的身份标签。</p>
+      <h2 data-i18n="interactiveTitle">交互体验：生成你的未来身份</h2>
+      <p class="muted" data-i18n="interactiveDesc">点击按钮随机生成一位未来科技探索者的身份标签。</p>
       <div class="btns">
-        <button id="generateBtn">生成身份</button>
-        <button id="themeBtn" class="alt">切换霓虹主题</button>
+        <button id="generateBtn" data-i18n="generateBtn">生成身份</button>
+        <button id="themeBtn" class="alt" data-i18n="themeBtn">切换霓虹主题</button>
       </div>
-      <div class="result" id="result">等待生成中...</div>
+      <div class="result" id="result" data-i18n="waiting">等待生成中...</div>
     </section>
 
     <section class="contact" aria-label="联系方式">
-      <h2>联系我们</h2>
-      <p class="muted">欢迎预约体验、合作洽谈或获取产品白皮书。</p>
-      <div class="line">📧 邮箱：futurelab@tech2077.ai</div>
-      <div class="line">📞 电话：+86 400-2077-8888</div>
-      <div class="line">🏢 地址：上海市浦东新区未来大道 2077 号</div>
+      <h2 data-i18n="contactTitle">联系我们</h2>
+      <p class="muted" data-i18n="contactDesc">欢迎预约体验、合作洽谈或获取产品白皮书。</p>
+      <div class="line" data-i18n="emailLine">📧 邮箱：futurelab@tech2077.ai</div>
+      <div class="line" data-i18n="phoneLine">📞 电话：+86 400-2077-8888</div>
+      <div class="line" data-i18n="addressLine">🏢 地址：上海市浦东新区未来大道 2077 号</div>
 
       <form id="contactForm" style="margin-top:14px">
         <div class="contact-grid">
-          <input type="text" name="name" placeholder="姓名" required />
-          <input type="email" name="email" placeholder="邮箱" required />
+          <input type="text" name="name" id="nameInput" placeholder="姓名" required />
+          <input type="email" name="email" id="emailInput" placeholder="邮箱" required />
         </div>
-        <textarea name="message" placeholder="请输入你的需求..." required></textarea>
+        <textarea name="message" id="messageInput" placeholder="请输入你的需求..." required></textarea>
         <div class="btns">
-          <button type="submit">发送消息</button>
+          <button type="submit" data-i18n="sendBtn">发送消息</button>
         </div>
         <small id="formMsg"></small>
       </form>
     </section>
   </main>
 
-  <footer>© 2077 FutureTech Lab. Powered by imagination.</footer>
+  <footer data-i18n="footer">© 2077 FutureTech Lab. Powered by imagination.</footer>
 
   <script>
-    const roles = [
-      '量子导航工程师', '火星生态设计师', 'AI伦理架构师',
-      '神经网络训练师', '时空数据分析官', '太空能源调度员'
-    ];
+    const i18n = {
+      zh: {
+        title: '未来科技体验馆 2077',
+        subtitle: '探索 AI、量子计算、脑机接口与太空能源技术。这个测试网页展示了未来科技主题的图文内容、交互体验和联系方式。',
+        card1Title: '智能城市大脑',
+        card1Desc: '通过多模态 AI 实时调度交通、能源与安全，让城市更加高效和环保。',
+        card2Title: '量子芯片引擎',
+        card2Desc: '亚秒级模拟复杂系统，推动新药研发、材料科学与金融预测进入新纪元。',
+        card3Title: '脑机接口终端',
+        card3Desc: '通过神经信号控制设备，实现沉浸式教育、医疗康复和下一代人机协作。',
+        interactiveTitle: '交互体验：生成你的未来身份',
+        interactiveDesc: '点击按钮随机生成一位未来科技探索者的身份标签。',
+        generateBtn: '生成身份',
+        themeBtn: '切换霓虹主题',
+        waiting: '等待生成中...',
+        rolePrefix: '你的未来身份：',
+        contactTitle: '联系我们',
+        contactDesc: '欢迎预约体验、合作洽谈或获取产品白皮书。',
+        emailLine: '📧 邮箱：futurelab@tech2077.ai',
+        phoneLine: '📞 电话：+86 400-2077-8888',
+        addressLine: '🏢 地址：上海市浦东新区未来大道 2077 号',
+        sendBtn: '发送消息',
+        namePlaceholder: '姓名',
+        emailPlaceholder: '邮箱',
+        messagePlaceholder: '请输入你的需求...',
+        submitOk: '✅ 消息已发送，我们将在 24 小时内联系您。',
+        footer: '© 2077 FutureTech Lab. Powered by imagination.',
+        langBtn: 'EN',
+        imgAlt1: 'AI城市控制中心',
+        imgAlt2: '量子芯片',
+        imgAlt3: '脑机接口设备'
+      },
+      en: {
+        title: 'Future Technology Experience Hall 2077',
+        subtitle: 'Explore AI, quantum computing, brain-computer interfaces, and space energy. This demo page presents visual content, interactions, and contact channels for future-tech showcases.',
+        card1Title: 'Smart City Brain',
+        card1Desc: 'Multimodal AI orchestrates transport, energy, and safety in real time for greener and more efficient cities.',
+        card2Title: 'Quantum Chip Engine',
+        card2Desc: 'Sub-second simulation of complex systems accelerates drug discovery, material science, and financial forecasting.',
+        card3Title: 'Brain-Computer Interface Terminal',
+        card3Desc: 'Control devices via neural signals for immersive education, medical rehabilitation, and next-gen human-AI collaboration.',
+        interactiveTitle: 'Interactive Demo: Generate Your Future Identity',
+        interactiveDesc: 'Click to randomly generate a futuristic explorer role.',
+        generateBtn: 'Generate Role',
+        themeBtn: 'Toggle Neon Theme',
+        waiting: 'Waiting to generate...',
+        rolePrefix: 'Your future identity: ',
+        contactTitle: 'Contact Us',
+        contactDesc: 'Welcome to book a demo, discuss partnerships, or request our product whitepaper.',
+        emailLine: '📧 Email: futurelab@tech2077.ai',
+        phoneLine: '📞 Phone: +86 400-2077-8888',
+        addressLine: '🏢 Address: No. 2077 Future Avenue, Pudong, Shanghai',
+        sendBtn: 'Send Message',
+        namePlaceholder: 'Name',
+        emailPlaceholder: 'Email',
+        messagePlaceholder: 'Tell us your requirements...',
+        submitOk: '✅ Message sent. We will contact you within 24 hours.',
+        footer: '© 2077 FutureTech Lab. Powered by imagination.',
+        langBtn: '中文',
+        imgAlt1: 'AI city control center',
+        imgAlt2: 'Quantum chip',
+        imgAlt3: 'Brain-computer interface device'
+      }
+    };
 
-    document.getElementById('generateBtn').addEventListener('click', () => {
-      const pick = roles[Math.floor(Math.random() * roles.length)];
-      document.getElementById('result').textContent = `你的未来身份：${pick}`;
+    const roles = {
+      zh: ['量子导航工程师', '火星生态设计师', 'AI伦理架构师', '神经网络训练师', '时空数据分析官', '太空能源调度员'],
+      en: ['Quantum Navigation Engineer', 'Mars Ecology Designer', 'AI Ethics Architect', 'Neural Network Trainer', 'Spacetime Data Analyst', 'Space Energy Dispatcher']
+    };
+
+    let currentLang = 'zh';
+    let neon = false;
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.getElementById('nameInput').placeholder = i18n[lang].namePlaceholder;
+      document.getElementById('emailInput').placeholder = i18n[lang].emailPlaceholder;
+      document.getElementById('messageInput').placeholder = i18n[lang].messagePlaceholder;
+      document.getElementById('langBtn').textContent = i18n[lang].langBtn;
+      document.getElementById('imgAlt1').alt = i18n[lang].imgAlt1;
+      document.getElementById('imgAlt2').alt = i18n[lang].imgAlt2;
+      document.getElementById('imgAlt3').alt = i18n[lang].imgAlt3;
+      document.getElementById('result').textContent = i18n[lang].waiting;
+      document.getElementById('formMsg').textContent = '';
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      applyLanguage(currentLang);
     });
 
-    let neon = false;
+    document.getElementById('generateBtn').addEventListener('click', () => {
+      const pool = roles[currentLang];
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('result').textContent = `${i18n[currentLang].rolePrefix}${pick}`;
+    });
+
     document.getElementById('themeBtn').addEventListener('click', () => {
       neon = !neon;
       document.body.style.background = neon
@@ -222,9 +327,11 @@
 
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('formMsg').textContent = '✅ 消息已发送，我们将在 24 小时内联系您。';
+      document.getElementById('formMsg').textContent = i18n[currentLang].submitOk;
       e.target.reset();
     });
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
