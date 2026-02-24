@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未来科技体验馆</title>
+  <style>
+    :root {
+      --bg: #070b1a;
+      --panel: #0e1630;
+      --accent: #30e3ff;
+      --accent2: #9a7dff;
+      --text: #eaf1ff;
+      --muted: #9eb0d1;
+      --ok: #52f2a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 20%, #17254d 0%, var(--bg) 45%, #04060f 100%);
+      line-height: 1.6;
+    }
+    header {
+      padding: 64px 20px 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(48, 227, 255, 0.35);
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 12px auto 0;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 16px 80px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      backdrop-filter: blur(4px);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(48,227,255,.6);
+      box-shadow: 0 10px 30px rgba(12, 23, 58, .8);
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.1) contrast(1.05);
+    }
+    .card-content { padding: 14px 14px 18px; }
+    h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .muted { color: var(--muted); font-size: .95rem; }
+
+    .interactive {
+      margin-top: 36px;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #061022;
+      background: linear-gradient(120deg, var(--accent), #72ffe6);
+    }
+    button.alt { background: linear-gradient(120deg, var(--accent2), #bfaeff); }
+    .result {
+      margin-top: 12px;
+      min-height: 26px;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .contact {
+      margin-top: 36px;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.02);
+      color: var(--text);
+      outline: none;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .contact small { color: var(--muted); }
+    .line { margin-top: 8px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 10px 40px;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 720px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>未来科技体验馆 2077</h1>
+    <p class="subtitle">探索 AI、量子计算、脑机接口与太空能源技术。这个测试网页展示了未来科技主题的图文内容、交互体验和联系方式。</p>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="科技展示">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1100&q=80" alt="AI城市控制中心" />
+        <div class="card-content">
+          <h2>智能城市大脑</h2>
+          <p class="muted">通过多模态 AI 实时调度交通、能源与安全，让城市更加高效和环保。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=80" alt="量子芯片" />
+        <div class="card-content">
+          <h2>量子芯片引擎</h2>
+          <p class="muted">亚秒级模拟复杂系统，推动新药研发、材料科学与金融预测进入新纪元。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1617791160536-598cf32026fb?auto=format&fit=crop&w=1100&q=80" alt="脑机接口设备" />
+        <div class="card-content">
+          <h2>脑机接口终端</h2>
+          <p class="muted">通过神经信号控制设备，实现沉浸式教育、医疗康复和下一代人机协作。</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="interactive" aria-label="交互区">
+      <h2>交互体验：生成你的未来身份</h2>
+      <p class="muted">点击按钮随机生成一位未来科技探索者的身份标签。</p>
+      <div class="btns">
+        <button id="generateBtn">生成身份</button>
+        <button id="themeBtn" class="alt">切换霓虹主题</button>
+      </div>
+      <div class="result" id="result">等待生成中...</div>
+    </section>
+
+    <section class="contact" aria-label="联系方式">
+      <h2>联系我们</h2>
+      <p class="muted">欢迎预约体验、合作洽谈或获取产品白皮书。</p>
+      <div class="line">📧 邮箱：futurelab@tech2077.ai</div>
+      <div class="line">📞 电话：+86 400-2077-8888</div>
+      <div class="line">🏢 地址：上海市浦东新区未来大道 2077 号</div>
+
+      <form id="contactForm" style="margin-top:14px">
+        <div class="contact-grid">
+          <input type="text" name="name" placeholder="姓名" required />
+          <input type="email" name="email" placeholder="邮箱" required />
+        </div>
+        <textarea name="message" placeholder="请输入你的需求..." required></textarea>
+        <div class="btns">
+          <button type="submit">发送消息</button>
+        </div>
+        <small id="formMsg"></small>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2077 FutureTech Lab. Powered by imagination.</footer>
+
+  <script>
+    const roles = [
+      '量子导航工程师', '火星生态设计师', 'AI伦理架构师',
+      '神经网络训练师', '时空数据分析官', '太空能源调度员'
+    ];
+
+    document.getElementById('generateBtn').addEventListener('click', () => {
+      const pick = roles[Math.floor(Math.random() * roles.length)];
+      document.getElementById('result').textContent = `你的未来身份：${pick}`;
+    });
+
+    let neon = false;
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      neon = !neon;
+      document.body.style.background = neon
+        ? 'radial-gradient(circle at 20% 20%, #330867 0%, #07071f 45%, #02010b 100%)'
+        : 'radial-gradient(circle at 20% 20%, #17254d 0%, #070b1a 45%, #04060f 100%)';
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formMsg').textContent = '✅ 消息已发送，我们将在 24 小时内联系您。';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
